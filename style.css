@@ -1522,6 +1522,8 @@ body.is-started .music {
   border-radius: 3px;
   opacity: 0;
 }
+/* El brillo decorativo no debe tapar los controles del video */
+.photo__img--video { min-width: min(260px, 64vw); background: #0b0709; }
 .photo__placeholder {
   display: none;
   place-items: center;

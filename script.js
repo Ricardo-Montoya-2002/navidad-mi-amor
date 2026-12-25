@@ -44,6 +44,10 @@
     VOLUMEN_REGALOS: 0.9,
 
     // 🎁 Los tres regalos especiales
+    //    En "foto" puedes poner una imagen (.jpg, .png, .webp) o un video (.mp4, .webm),
+    //    por ejemplo: foto: 'assets/fotos/regalo3.mp4'
+    //    El video empieza sin sonido, con la canción de fondo; al activarle el
+    //    sonido, la canción se pausa.
     REGALOS: [
       {
         dia: 24,
@@ -980,6 +984,8 @@
       if (songMissing) return;
       if (giftAudio.paused) {
         giftAudio.muted = false;
+        const video = $('.photo__img--video', giftModal);
+        if (video) video.muted = true;
         hideSongStatus();
         song.play(300).then((err) => {
           if (err && err.name !== 'AbortError') { songMissing = true; showSongStatus(songMissingMessage()); }
@@ -1050,6 +1056,29 @@
       figure.classList.add('is-revealed');
     };
 
+    // Video: se repite en bucle y empieza en silencio para que suene la canción
+    if (/\.(mp4|webm|mov|m4v)$/i.test(cfg.foto)) {
+      const video = document.createElement('video');
+      video.className = 'photo__img photo__img--video';
+      video.setAttribute('aria-label', cfg.titulo);
+      video.muted = true;
+      video.loop = true;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.addEventListener('loadedmetadata', reveal, { once: true });
+      video.addEventListener('error', () => { figure.classList.add('is-missing'); reveal(); }, { once: true });
+      // Solo suena una cosa a la vez: el video o la canción
+      video.addEventListener('volumechange', () => {
+        if (!video.muted && video.volume > 0) giftAudio.pause();
+      });
+      frame.replaceChild(video, $('.photo__img', frame));
+      video.src = cfg.foto;
+      const p = video.play();
+      if (p) p.catch(() => { /* si no inicia solo, quedan los controles */ });
+      return;
+    }
+
     // Se crea una imagen nueva cada vez para que la animación se repita siempre
     const img = new Image();
     img.className = 'photo__img';
@@ -1098,6 +1127,8 @@
 
     stopHearts();
     stopGiftSong();          // la canción se detiene por completo
+    const video = $('.photo__img--video', giftModal);
+    if (video) video.pause();
     closeModal(giftModal);
 
     setTimeout(() => {       // la tapa vuelve a su sitio
