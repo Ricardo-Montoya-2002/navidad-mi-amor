@@ -23,7 +23,7 @@
   const CONFIG = {
     // 💖 Nombre o apodo de ella. Aparece en la bienvenida y sobre el árbol.
     //    Si lo dejas vacío (''), se muestran los textos originales.
-    NOMBRE: '',
+    NOMBRE: 'Rocío',
 
     // 📅 Año de la Navidad. Cambia SOLO este número para usarlo otro año.
     ANIO: 2026,
@@ -58,8 +58,8 @@
         textoEnlace: 'Ver sorpresa especial',
         nombreCancion: 'Perfecta · Rusherking y Dread Mar I',
         etiqueta: 'Nochebuena',
-        titulo: 'Una noche para recordar',
-        mensaje: 'Esta Nochebuena quería regalarte un recuerdo. Cada luz de este árbol brilla un poquito más porque estás tú.'
+        titulo: 'Desde que te conocí',
+        mensaje: 'Hace más de 4 años nos conocimos, y desde entonces mi vida es más bonita. En esta foto celebraba un logro, pero mi mayor alegría era tenerte a mi lado. Feliz Nochebuena, Rocío. Te amo.'
       },
       {
         dia: 25,
@@ -71,7 +71,7 @@
         nombreCancion: 'Causa Perdida',
         etiqueta: 'Navidad',
         titulo: 'Mi regalo favorito eres tú',
-        mensaje: 'En el día más bonito del año quiero que sepas algo: de todos los regalos que existen, tú siempre serás el mejor.'
+        mensaje: 'Rocío, eres lo más importante que tengo en mi vida. Después de todo lo que hemos vivido, no necesito nada bajo el árbol: mi regalo eres tú, hoy y todas las Navidades que nos faltan. Feliz Navidad, mi amor.'
       },
       {
         dia: 26,
@@ -81,9 +81,9 @@
         enlace: '',
         textoEnlace: 'Ver sorpresa especial',
         nombreCancion: 'MTV · Morat',
-        etiqueta: 'La magia continúa',
-        titulo: 'Para siempre, Navidad',
-        mensaje: 'La Navidad se despide, pero lo que siento por ti se queda conmigo todos los días del año.'
+        etiqueta: 'Para siempre',
+        titulo: 'De aquí al infinito',
+        mensaje: 'Muy pronto quiero dar un paso muy especial contigo: formalizar lo nuestro junto a nuestras familias, y que todos sepan lo que mi corazón ya sabe, que es contigo. Te amo de aquí al infinito, mi amor.'
       }
     ],
 
