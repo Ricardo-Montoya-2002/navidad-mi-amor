@@ -819,10 +819,16 @@
     }
   }
 
+  /** Recupera el volumen guardado; si quedó casi en cero, vuelve al inicial. */
+  function savedVolume(key, initial) {
+    const v = Number(store.get(key, initial));
+    return v >= 0.15 && v <= 1 ? v : initial;
+  }
+
   const bgAudio = $('#bg-audio');
   const giftAudio = $('#gift-audio');
-  const bg = new AudioChannel(bgAudio, store.get('volumen-ambiental', CONFIG.VOLUMEN_AMBIENTAL));
-  const song = new AudioChannel(giftAudio, store.get('volumen-regalos', CONFIG.VOLUMEN_REGALOS));
+  const bg = new AudioChannel(bgAudio, savedVolume('volumen-ambiental', CONFIG.VOLUMEN_AMBIENTAL));
+  const song = new AudioChannel(giftAudio, savedVolume('volumen-regalos', CONFIG.VOLUMEN_REGALOS));
   let bgMissingNotified = false;
   let songMissing = false;
   let seeking = false;
