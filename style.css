@@ -55,7 +55,7 @@
    ============================================================================= */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 
 body {
   margin: 0;
@@ -161,6 +161,10 @@ code {
 .scene {
   position: relative;
   z-index: 2;
+  width: 100%;
+  /* El suelo y el halo son más anchos que la pantalla: sin esto, los
+     celulares agrandan la página y todo queda corrido y cortado */
+  overflow: hidden;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -2049,12 +2053,23 @@ body.is-started .music {
 
 /* Teléfonos: deja espacio al control de música */
 @media (max-width: 560px) {
-  .headline { padding-top: 46px; }
-  .music { padding-right: 12px; gap: 8px; }
-  .music__vol .range { width: 70px; }
+  .headline { padding-top: 44px; }
+  .headline__title { font-size: clamp(2.4rem, min(13vw, 7.4vh), 3.6rem); line-height: 1.02; }
+  .intro { padding: 20px 16px; overflow-y: auto; }
+  .intro__eyebrow { letter-spacing: .24em; line-height: 1.5; }
+  /* En el celular basta el botón: el volumen se sube con las teclas */
+  .music { padding: 5px; }
+  .music__vol { display: none; }
+  .modal__eyebrow { letter-spacing: .16em; padding: 0 34px; line-height: 1.5; }
   .modal__card { padding: 30px 18px 22px; border-radius: 20px; }
   .photo__frame { padding: 8px 8px 10px; }
   .player { padding: 10px 12px; }
+}
+
+/* Teléfonos en vertical: el árbol se ajusta para que todo entre sin deslizar */
+@media (max-width: 560px) and (orientation: portrait) {
+  :root { --u: min(0.95vw, 0.46vh); }
+  @supports (height: 1svh) { :root { --u: min(0.95vw, 0.46svh); } }
 }
 
 /* Pantallas medianas en adelante: reproductor en una sola fila */
@@ -2070,8 +2085,8 @@ body.is-started .music {
 
 /* Teléfonos en horizontal: frase a un lado, árbol al otro */
 @media (orientation: landscape) and (max-height: 560px) {
-  :root { --u: min(0.62vw, 0.74vh); }
-  @supports (height: 1svh) { :root { --u: min(0.62vw, 0.74svh); } }
+  :root { --u: min(0.62vw, 0.68vh); }
+  @supports (height: 1svh) { :root { --u: min(0.62vw, 0.68svh); } }
 
   .scene {
     flex-direction: row;
@@ -2079,6 +2094,12 @@ body.is-started .music {
     padding: 10px 0;
   }
   .headline { max-width: 38vw; padding-top: 0; margin: 0; }
+  .intro { padding: 12px 24px; overflow-y: auto; }
+  .intro__content { max-width: 620px; }
+  .intro__seal { width: 48px; height: 48px; margin-bottom: 10px; font-size: 20px; }
+  .intro__title { font-size: 2.6rem; }
+  .intro__text { margin-bottom: 14px; max-width: 60ch; }
+  .intro__note { margin-top: 12px; }
   .headline__title { font-size: clamp(2.2rem, 7vw, 3.6rem); }
   .headline__subtitle { font-size: 1rem; }
   .hint { display: none; }
