@@ -76,7 +76,7 @@
       {
         dia: 26,
         mes: 12,
-        foto: 'assets/fotos/regalo3.jpg',
+        foto: 'assets/fotos/regalo3.mp4',
         cancion: 'assets/musica/regalo3.mp3',
         enlace: '',
         textoEnlace: 'Ver sorpresa especial',
