@@ -56,7 +56,7 @@
         cancion: 'assets/musica/regalo1.mp3',
         enlace: '',
         textoEnlace: 'Ver sorpresa especial',
-        nombreCancion: 'Nuestra canción de Nochebuena',
+        nombreCancion: 'Perfecta · Rusherking y Dread Mar I',
         etiqueta: 'Nochebuena',
         titulo: 'Una noche para recordar',
         mensaje: 'Esta Nochebuena quería regalarte un recuerdo. Cada luz de este árbol brilla un poquito más porque estás tú.'
@@ -68,7 +68,7 @@
         cancion: 'assets/musica/regalo2.mp3',
         enlace: '',
         textoEnlace: 'Ver sorpresa especial',
-        nombreCancion: 'Nuestra canción de Navidad',
+        nombreCancion: 'Causa Perdida',
         etiqueta: 'Navidad',
         titulo: 'Mi regalo favorito eres tú',
         mensaje: 'En el día más bonito del año quiero que sepas algo: de todos los regalos que existen, tú siempre serás el mejor.'
@@ -80,7 +80,7 @@
         cancion: 'assets/musica/regalo3.mp3',
         enlace: '',
         textoEnlace: 'Ver sorpresa especial',
-        nombreCancion: 'Una canción para siempre',
+        nombreCancion: 'MTV · Morat',
         etiqueta: 'La magia continúa',
         titulo: 'Para siempre, Navidad',
         mensaje: 'La Navidad se despide, pero lo que siento por ti se queda conmigo todos los días del año.'
